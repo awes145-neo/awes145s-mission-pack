@@ -2945,30 +2945,10 @@ void SpawnFakeHitler (int tilex, int tiley)
 	SpawnNewObj (tilex,tiley,&s_fakestand);
 	new->speed = SPDPATROL;
 
-		map = mapsegs[0]+farmapylookup[tiley]+tilex;
-	if (*map == AMBUSHTILE)
-	{
-		tilemap[tilex][tiley] = 0;
-
-		if (*(map+1) >= AREATILE)
-			tile = *(map+1);
-		if (*(map-mapwidth) >= AREATILE)
-			tile = *(map-mapwidth);
-		if (*(map+mapwidth) >= AREATILE)
-			tile = *(map+mapwidth);
-		if ( *(map-1) >= AREATILE)
-			tile = *(map-1);
-
-		*map = tile;
-		new->areanumber = tile-AREATILE;
-
-		new->flags |= FL_AMBUSH;
-	}
-
 	new->obclass = fakeobj;
 	new->hitpoints = starthitpoints[gamestate.difficulty][en_fake];
 	new->dir = nodir;
-	new->flags |= FL_SHOOTABLE;
+	new->flags |= FL_SHOOTABLE|FL_AMBUSH;
 	if (!loadedgame)
 	  gamestate.killtotal++;
 }

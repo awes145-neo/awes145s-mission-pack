@@ -1507,25 +1507,6 @@ void PlayLoop (void)
 		{
 			HandleDeathSequence ();
 		}
-		else
-		{
-			// look for tile 81
-			if (!gamestate.deathsequence)
-			{
-				int i;
-				for (i = 0; i < gamestate.deathsequencecount; i++)
-				{
-					if (player->tilex == gamestate.deathsequencetiles[i].tx && 
-						player->tiley == gamestate.deathsequencetiles[i].ty)
-					{
-						gamestate.deathsequence = 1;
-						gamestate.deathsequencetime = 0;
-						gamestate.deathsequencefaded = false;
-						break;
-					}
-				}
-			}
-		}
 
 //
 // actor thinking

@@ -347,11 +347,6 @@ boolean CA_LoadFile (char *filename, memptr *ptr)
 
 	size = filelength (handle);
 	MM_GetPtr (ptr,size);
-	if (mmerror)
-	{
-		close (handle);
-		return false;
-	}
 	if (!CA_FarRead (handle,*ptr,size))
 	{
 		close (handle);
@@ -889,8 +884,6 @@ void CAL_SetupGrFile (void)
 // load the data offsets from ???head.ext
 //
 	MM_GetPtr (&(memptr)grstarts,(NUMCHUNKS+1)*FILEPOSSIZE);
-	if (mmerror)
-		CA_CannotOpen("memory");
 
 	strcpy(fname,gheadname);
 	strcat(fname,extension);
@@ -921,12 +914,8 @@ void CAL_SetupGrFile (void)
 // load the pic and sprite headers into the arrays in the data segment
 //
 	MM_GetPtr(&(memptr)pictable,NUMPICS*sizeof(pictabletype));
-	if (mmerror)
-		CA_CannotOpen("memory");
 	CAL_GetGrChunkLength(STRUCTPIC);		// position file pointer
 	MM_GetPtr(&compseg,chunkcomplen);
-	if (mmerror)
-		CA_CannotOpen("memory");
 	CA_FarRead (grhandle,compseg,chunkcomplen);
 	CAL_HuffExpand (compseg, (byte huge *)pictable,NUMPICS*sizeof(pictabletype),grhuffman,false);
 	MM_FreePtr(&compseg);
@@ -1011,8 +1000,6 @@ void CAL_SetupMapFile (void)
 	for (i=0;i<MAPPLANES;i++)
 	{
 		MM_GetPtr (&(memptr)mapsegs[i],64*64*2);
-		if (mmerror)
-			CA_CannotOpen("memory");
 		MM_SetLock (&(memptr)mapsegs[i],true);
 	}
 }
@@ -1048,8 +1035,6 @@ void CAL_SetupAudioFile (void)
 
 	length = filelength(handle);
 	MM_GetPtr (&(memptr)audiostarts,length);
-	if (mmerror)
-		CA_CannotOpen("memory");
 	CA_FarRead(handle, (byte far *)audiostarts, length);
 	close(handle);
 #else

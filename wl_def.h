@@ -1,7 +1,7 @@
 //#define BETA
-#define YEAR	1992
-#define MONTH	9
-#define DAY		30
+#define YEAR	2026
+#define MONTH	12
+#define DAY		25
 
 #include "ID_HEADS.H"
 #include <MATH.H>
@@ -71,6 +71,7 @@
 #define TRUCKTWOTILE	84
 #define TRUCKTHREETILE	86
 #define TRUCKFOURTILE	88
+#define DEATHTILE 		81
 #define SPEARTELETILE	2
 #define NUMBERCHARS	9
 
@@ -479,15 +480,15 @@ enum	{
 		SPR_CHAINATK4,
 
 		SPR_ROCKETREADY=437,SPR_ROCKETATK1,SPR_ROCKETATK2,SPR_ROCKETATK3,
-	SPR_ROCKETATK4,
+		SPR_ROCKETATK4,
 
-	SPR_FLAMEREADY=442,SPR_FLAMEATK1,SPR_FLAMEATK2,SPR_FLAMEATK3,
-	SPR_FLAMEATK4,
+		SPR_FLAMEREADY=442,SPR_FLAMEATK1,SPR_FLAMEATK2,SPR_FLAMEATK3,
+		SPR_FLAMEATK4,
 
 //
 // extras
 //
-	SPR_STOVE_1,SPR_BROWNPILL,SPR_SCHABB_SHOOT3,
+		SPR_STOVE_1,SPR_BROWNPILL,SPR_SCHABB_SHOOT3,
 	
 		};
 // fun fact: with my episode 2 selection sprite, i actually scared myself
@@ -673,7 +674,6 @@ typedef struct doorstruct
 	byte	lock;
 	enum	{dr_open,dr_closed,dr_opening,dr_closing}	action;
 	int		ticcount;
-	boolean doubledoor;
 } doorobj_t;
 
 
@@ -1206,7 +1206,7 @@ void	Thrust (int angle, long speed);
 extern	doorobj_t	doorobjlist[MAXDOORS],*lastdoorobj;
 extern	int			doornum;
 
-extern	unsigned	ldoorposition[MAXDOORS],rdoorposition[MAXDOORS],pwallstate;
+extern	unsigned	doorposition[MAXDOORS],pwallstate;
 
 extern	byte		far areaconnect[NUMAREAS][NUMAREAS];
 

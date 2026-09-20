@@ -230,7 +230,7 @@ boolean TryWalk (objtype *ob)
 		switch (ob->dir)
 		{
 		case north:
-			if (ob->obclass == dogobj)
+			if (ob->obclass == dogobj || ob->obclass == fakeobj)
 			{
 				CHECKDIAG(ob->tilex,ob->tiley-1);
 			}
@@ -250,7 +250,7 @@ boolean TryWalk (objtype *ob)
 			break;
 
 		case east:
-			if (ob->obclass == dogobj)
+			if (ob->obclass == dogobj || ob->obclass == fakeobj)
 			{
 				CHECKDIAG(ob->tilex+1,ob->tiley);
 			}
@@ -270,7 +270,7 @@ boolean TryWalk (objtype *ob)
 			break;
 
 		case south:
-			if (ob->obclass == dogobj)
+			if (ob->obclass == dogobj || ob->obclass == fakeobj)
 			{
 				CHECKDIAG(ob->tilex,ob->tiley+1);
 			}
@@ -290,7 +290,7 @@ boolean TryWalk (objtype *ob)
 			break;
 
 		case west:
-			if (ob->obclass == dogobj)
+			if (ob->obclass == dogobj || ob->obclass == fakeobj)
 			{
 				CHECKDIAG(ob->tilex-1,ob->tiley);
 			}
@@ -863,10 +863,11 @@ void KillActor (objtype *ob)
 	case gretelobj:
 		GivePoints (5000);
 		NewState (ob,&s_greteldie1);
-		if (!(gamestate.keys & 1))
+		if (!(gamestate.keys & 1)) {
 			PlaceItemType (bo_key1,tilex,tiley);
-		else
+		} else {
 			PlaceItemType (bo_25clip,tilex,tiley);
+		}
 		break;
 
 	case giftobj:
@@ -1110,16 +1111,8 @@ boolean CheckLine (objtype *ob)
 			value &= ~0x80;
 			intercept = yfrac-ystep/2;
 
-			if (doorobjlist[value].doubledoor)
-			{
-				if (intercept<ldoorposition[value] || intercept>rdoorposition[value] )
+			if (intercept>doorposition[value])
 					return false;
-			}
-			else
-			{
-				if (intercept>rdoorposition[value] )
-					return false;
-			}
 
 		} while (x != xt2);
 	}
@@ -1172,16 +1165,8 @@ boolean CheckLine (objtype *ob)
 			value &= ~0x80;
 			intercept = xfrac-xstep/2;
 
-			if (doorobjlist[value].doubledoor)
-			{
-				if (intercept<ldoorposition[value] || intercept>rdoorposition[value] )
+			if (intercept>doorposition[value])
 					return false;
-			}
-			else
-			{
-				if (intercept>rdoorposition[value] )
-					return false;
-			}
 		} while (y != yt2);
 	}
 

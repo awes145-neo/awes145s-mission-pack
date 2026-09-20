@@ -181,8 +181,6 @@ void VL_MungePic (byte far *source, unsigned width, unsigned height)
 // copy the pic to a temp buffer
 //
 	MM_GetPtr (&(memptr)temp,size);
-	if (mmerror)
-		return;
 	_fmemcpy (temp,source,size);
 
 //

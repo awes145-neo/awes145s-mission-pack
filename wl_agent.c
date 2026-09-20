@@ -1210,6 +1210,10 @@ void Thrust (int angle, long speed)
 		spearangle = player->angle;
 		SpearBaseWarp ();
 	}
+	if (*(mapsegs[1] + offset) == DEATHTILE)
+	{
+		gamestate.deathsequence = 1;
+	}
 }
 
 

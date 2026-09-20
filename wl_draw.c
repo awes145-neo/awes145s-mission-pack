@@ -608,16 +608,7 @@ void HitHorizWall (void)
 	}
 
 }
-boolean	leftside;
 
-void SetLeftDoorSide (void)
-{
-	leftside=true;
-}
-void SetRightDoorSide (void)
-{
-	leftside=false;
-}
 //==========================================================================
 
 /*
@@ -633,15 +624,7 @@ void HitHorizDoor (void)
 	unsigned	texture,doorpage,doornum;
 
 	doornum = tilehit&0x7f;
-	if (doorobjlist[doornum].doubledoor)
-	{
-		if (leftside)//left
-			texture = ( (xintercept+0x7fff-ldoorposition[doornum]) >> 4) &0xfc0;
-		else
-			texture = ( (xintercept+0x8000+ldoorposition[doornum]) >> 4) &0xfc0;
-	}
-	else
-		texture = ( (xintercept-rdoorposition[doornum]) >> 4) &0xfc0;
+	texture = ( (xintercept-doorposition[doornum]) >> 4) &0xfc0;
 
 	wallheight[pixx] = CalcHeight();
 
@@ -713,15 +696,7 @@ void HitVertDoor (void)
 	unsigned	texture,doorpage,doornum;
 
 	doornum = tilehit&0x7f;
-	if (doorobjlist[doornum].doubledoor)
-	{
-		if (leftside)//left
-			texture = ( (yintercept+0x7fff-ldoorposition[doornum]) >> 4) &0xfc0;
-		else
-			texture = ( (yintercept+0x8000+ldoorposition[doornum]) >> 4) &0xfc0;
-	}
-	else
-		texture = ( (yintercept-rdoorposition[doornum]) >> 4) &0xfc0;
+	texture = ( (yintercept-doorposition[doornum]) >> 4) &0xfc0;
 
 	wallheight[pixx] = CalcHeight();
 

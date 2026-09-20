@@ -359,8 +359,7 @@ boolean SaveTheGame(int file,int x,int y)
 			sizeof(actorat) +
 			sizeof(laststatobj) +
 			sizeof(statobjlist) +
-			sizeof(ldoorposition) +
-			sizeof(rdoorposition) +
+			sizeof(doorposition) +
 			sizeof(pwallstate) +
 			sizeof(pwallx) +
 			sizeof(pwally) +
@@ -419,11 +418,8 @@ boolean SaveTheGame(int file,int x,int y)
 	checksum = DoChecksum((byte far *)statobjlist,sizeof(statobjlist),checksum);
 
 	DiskFlopAnim(x,y);
-	CA_FarWrite (file,(void far *)ldoorposition,sizeof(ldoorposition));
-	checksum = DoChecksum((byte far *)ldoorposition,sizeof(ldoorposition),checksum);
-	DiskFlopAnim(x,y);
-	CA_FarWrite (file,(void far *)rdoorposition,sizeof(rdoorposition));
-	checksum = DoChecksum((byte far *)rdoorposition,sizeof(rdoorposition),checksum);
+	CA_FarWrite (file,(void far *)doorposition,sizeof(doorposition));
+	checksum = DoChecksum((byte far *)doorposition,sizeof(doorposition),checksum);
 	DiskFlopAnim(x,y);
 	CA_FarWrite (file,(void far *)doorobjlist,sizeof(doorobjlist));
 	checksum = DoChecksum((byte far *)doorobjlist,sizeof(doorobjlist),checksum);
@@ -519,11 +515,8 @@ boolean LoadTheGame(int file,int x,int y)
 	checksum = DoChecksum((byte far *)statobjlist,sizeof(statobjlist),checksum);
 
 	DiskFlopAnim(x,y);
-	CA_FarRead (file,(void far *)ldoorposition,sizeof(ldoorposition));
-	checksum = DoChecksum((byte far *)ldoorposition,sizeof(ldoorposition),checksum);
-	DiskFlopAnim(x,y);
-	CA_FarRead (file,(void far *)rdoorposition,sizeof(rdoorposition));
-	checksum = DoChecksum((byte far *)rdoorposition,sizeof(rdoorposition),checksum);
+	CA_FarRead (file,(void far *)doorposition,sizeof(doorposition));
+	checksum = DoChecksum((byte far *)doorposition,sizeof(doorposition),checksum);
 	DiskFlopAnim(x,y);
 	CA_FarRead (file,(void far *)doorobjlist,sizeof(doorobjlist));
 	checksum = DoChecksum((byte far *)doorobjlist,sizeof(doorobjlist),checksum);

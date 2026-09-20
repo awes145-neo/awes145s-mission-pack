@@ -21,8 +21,6 @@ EXTRN	HitHorizDoor:FAR
 EXTRN	HitVertDoor:FAR
 EXTRN	HitHorizPWall:FAR
 EXTRN	HitVertPWall:FAR
-EXTRN	SetLeftDoorSide:FAR
-EXTRN	SetRightDoorSide:FAR
 
 
 DATASEG
@@ -62,8 +60,8 @@ EXTRN	yintercept:DWORD
 EXTRN	xstep:DWORD
 EXTRN	ystep:DWORD
 
-EXTRN	ldoorposition:WORD		; table of door position values
-EXTRN	rdoorposition:WORD
+EXTRN	doorposition:WORD		; table of door position values
+
 
 EXTRN	pwallpos:WORD			; amound a pushable wall has been moved
 
@@ -570,18 +568,11 @@ continuehoriz:
 ; closed that much
 ;
 hithmid:
-;	cmp	ax,[doorposition+bx]		; position of leading edge of door
-;	jb	continuehoriz
-	call FAR SetLeftDoorSide
-	cmp ax, [ldoorposition+bx]			; ax is yintercept.
-	jbe	drawhdoor
-	call FAR SetRightDoorSide
-	cmp ax, [rdoorposition+bx]
+	cmp	ax,[doorposition+bx]		; position of leading edge of door
 	jb	continuehoriz
 ;
 ; draw the door
 ;
-drawhdoor:
 	mov	[WORD xintercept],ax		; save pixel intercept position
 	mov	[WORD xintercept+2],cx
 
@@ -679,18 +670,11 @@ continuevert:
 ; closed that much
 ;
 hitvmid:
-;	cmp	ax,[doorposition+bx]		; position of leading edge of door
-;	jb	continuevert
-	call FAR SetLeftDoorSide
-	cmp ax, [ldoorposition+bx]			; ax is yintercept.
-	jbe	drawvdoor
-	call FAR SetRightDoorSide
-	cmp ax, [rdoorposition+bx]
+	cmp	ax,[doorposition+bx]		; position of leading edge of door
 	jb	continuevert
 ;
 ; draw the door
 ;
-drawvdoor:
 	mov	[WORD yintercept],ax		; save pixel intercept position
 	mov	[WORD xintercept],8000h		; intercept in middle of tile
 	mov	ax,[xtile]
@@ -745,6 +729,9 @@ vertpushwall:
 	call	FAR HitVertPWall
 	jmp	nextpix
 
+;
+; THE CLAW! IT MOVES!
+;
 
 
 ENDP

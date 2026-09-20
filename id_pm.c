@@ -503,8 +503,6 @@ PML_OpenPageFile(void)
 	// Allocate and clear the page list
 	PMNumBlocks = ChunksInFile;
 	MM_GetPtr(&(memptr)PMSegPages,sizeof(PageListStruct) * PMNumBlocks);
-	if (mmerror || !PMSegPages)
-		Quit("PML_OpenPageFile: Out of memory for page list");
 	MM_SetLock(&(memptr)PMSegPages,true);
 	PMPages = (PageListStruct far *)PMSegPages;
 	_fmemset(PMPages,0,sizeof(PageListStruct) * PMNumBlocks);
@@ -512,8 +510,6 @@ PML_OpenPageFile(void)
 	// Read in the chunk offsets
 	size = sizeof(longword) * ChunksInFile;
 	MM_GetPtr(&buf,size);
-	if (mmerror || !buf)
-		Quit("PML_OpenPageFile: Out of memory for offsets");
 	if (!CA_FarRead(PageFile,(byte far *)buf,size))
 		Quit("PML_OpenPageFile: Offset read failed");
 	offsetptr = (longword far *)buf;
@@ -524,8 +520,6 @@ PML_OpenPageFile(void)
 	// Read in the chunk lengths
 	size = sizeof(word) * ChunksInFile;
 	MM_GetPtr(&buf,size);
-	if (mmerror || !buf)
-		Quit("PML_OpenPageFile: Out of memory for lengths");
 	if (!CA_FarRead(PageFile,(byte far *)buf,size))
 		Quit("PML_OpenPageFile: Length read failed");
 	lengthptr = (word far *)buf;

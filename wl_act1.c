@@ -292,7 +292,7 @@ Every time a door opens or closes the areabyplayer matrix gets recalculated.
 doorobj_t	doorobjlist[MAXDOORS],*lastdoorobj;
 int			doornum;
 
-unsigned	ldoorposition[MAXDOORS],rdoorposition[MAXDOORS];		// leading edge of door 0=closed
+unsigned	doorposition[MAXDOORS];		// leading edge of door 0=closed
 										// 0xffff = fully open
 
 byte		far areaconnect[NUMAREAS][NUMAREAS];
@@ -373,34 +373,9 @@ void SpawnDoor (int tilex, int tiley, boolean vertical, int lock)
 	unsigned	far *map;
 
 	if (doornum==64)
-		Quit ("Too many doors! Error 14");
+		Quit ("64+ doors on level!");
 
-	// doorposition[doornum] = 0;		// doors start out fully closed
-	switch (MAPSPOT(tilex,tiley,0))
-	{
-		case 90:
-		case 91:
-		case 92:
-		case 93:
-		case 94:
-		case 95:
-		case 100:
-		case 101:
-			lastdoorobj->doubledoor = true;
-			break;
-		default:
-			lastdoorobj->doubledoor = false;
-	}
-	if (lastdoorobj->doubledoor)
-	{
-		ldoorposition[doornum] = 0x7fff;		// doors start out fully closed
-		rdoorposition[doornum] = 0x8000;
-	}
-	else
-	{
-		ldoorposition[doornum] = 0;		// doors start out fully closed
-		rdoorposition[doornum] = 0; // this will function like the original doorposition[]
-	}
+	doorposition[doornum] = 0;		// doors start out fully closed
 	lastdoorobj->tilex = tilex;
 	lastdoorobj->tiley = tiley;
 	lastdoorobj->vertical = vertical;
@@ -602,11 +577,7 @@ void DoorOpening (int door)
 	unsigned	far	*map;
 	long	position;
 
-	// position = doorposition[door];
-	if (doorobjlist[door].doubledoor)
-		position = 0x7fff-ldoorposition[door];
-	else
-		position = rdoorposition[door];
+	position = doorposition[door];
 	if (!position)
 	{
 	//
@@ -639,25 +610,7 @@ void DoorOpening (int door)
 //
 // slide the door by an adaptive amount
 //
-	if (doorobjlist[door].doubledoor)
-	{
-		position += (tics<<11)/2;
-		if (position >= 0x7fff)
-		{
-		//
-		// door is all the way open
-		//
-			position = 0x7fff;
-			doorobjlist[door].ticcount = 0;
-			doorobjlist[door].action = dr_open;
-			actorat[doorobjlist[door].tilex][doorobjlist[door].tiley] = 0;
-		}
-		ldoorposition[door] = 0x7fff-position;
-		rdoorposition[door] = 0x8000+position;
-	}
-	else
-	{
-		position += tics<<11;
+	position += tics<<11;
 		if (position >= 0xffff)
 		{
 		//
@@ -669,11 +622,7 @@ void DoorOpening (int door)
 			actorat[doorobjlist[door].tilex][doorobjlist[door].tiley] = 0;
 		}
 
-		// doorposition[door] = position;
-		ldoorposition[door] = 0;
-		rdoorposition[door] = position;
-	}
-
+	doorposition[door] = position;
 }
 
 
@@ -702,18 +651,12 @@ void DoorClosing (int door)
 		return;
 	};
 
-	if (doorobjlist[door].doubledoor)
-	{
-		position = 0x7fff-ldoorposition[door];
+	position = doorposition[door];
+
+//
 		// slide the door by an adaptive amount
-		position -= (tics<<11)/2;
-	}
-	else
-	{
-		position = rdoorposition[door];
-		// slide the door by an adaptive amount
-		position -= (tics<<11)/2;
-	}
+//
+	position -= tics<<11;
 	if (position <= 0)
 	{
 	//
@@ -744,16 +687,7 @@ void DoorClosing (int door)
 		ConnectAreas ();
 	}
 
-	if (doorobjlist[door].doubledoor)
-	{
-		ldoorposition[door] = 0x7fff-position;
-		rdoorposition[door] = 0x8000+position;
-	}
-	else
-	{
-		ldoorposition[door] = 0;
-		rdoorposition[door] = position;
-	}
+	doorposition[door] = position;
 }
 
 
