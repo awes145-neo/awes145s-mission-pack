@@ -1325,7 +1325,7 @@ void FirstSighting (objtype *ob)
 		break;
 
 	case fakeobj:
-		SD_PlaySound(TOT_HUNDSND);
+		PlaySoundLocActor(TOT_HUNDSND,ob);
 		NewState (ob,&s_fakechase1);
 		ob->speed *= 3;			// go faster when chasing player
 		break;

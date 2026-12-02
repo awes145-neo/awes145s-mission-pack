@@ -141,7 +141,7 @@ int songs[]=
  //
  // Episode Three
  //
- INTROCW3_MUS,
+ NAZI_OMI_MUS,
  NAZI_RAP_MUS,
  GETCHA_MUS,
  VICMARCH_MUS,
@@ -158,14 +158,14 @@ int songs[]=
  //
  TIPTOE_MUS,
  SUSPENSE_MUS,
- SALUTE_MUS,
- SUSPENSE_MUS,
+ ULTIMATE_MUS,
  GETTHEM_MUS,
- SEARCHN_MUS,
- POW_MUS,
- SUSPENSE_MUS,
+ INTROCW3_MUS,
+ DUNGEON_MUS,
+ PACMAN_MUS,
+ NAZI_RAP_MUS,
 
- WARMARCH_MUS,	// Boss level
+ HITLWLTZ_MUS,	// Boss level
  MACTITLE_MUS,	// Secret level
 
  //
@@ -1436,7 +1436,7 @@ void HandleDeathSequence (void)
 			gamestate.rockets = 0;
 			gamestate.fuel = 0;
 			gamestate.weapon = gamestate.chosenweapon = wp_knife;
-			SD_PlaySound (DRAGSND);	// bj getting dragged to prison
+			SD_PlaySound (HEILSND);	// bj getting dragged to prison
 			gamestate.deathsequence = 3;
 			gamestate.deathsequencetime = 0;
 		}
@@ -1444,9 +1444,17 @@ void HandleDeathSequence (void)
 
 	case 3:
 		// i'm waiiitttiiiingggg
+		if (gamestate.deathsequencetime > 700)
+		{
+			SD_PlaySound (DRAGSND);
+			gamestate.deathsequence = 4;
+			gamestate.deathsequencetime = 0;
+		}
+		break;
+
+	case 4:
 		if (gamestate.deathsequencetime > 300)
 		{
-			// and that's a wrap
 			playstate = ex_victorious;
 			gamestate.deathsequence = 0;
 			DrawHealth();

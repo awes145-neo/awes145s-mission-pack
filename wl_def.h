@@ -488,7 +488,8 @@ enum	{
 //
 // extras
 //
-		SPR_STOVE_1,SPR_BROWNPILL,SPR_SCHABB_SHOOT3,
+		SPR_STOVE_1,SPR_BROWNPILL,SPR_SCHABB_SHOOT3,SPR_GIFT_SHOOT3,
+		SPR_GIFT_SHOOT4,SPR_GIFT_SHOOT5,SPR_GIFT_SHOOT6,
 	
 		};
 // fun fact: with my episode 2 selection sprite, i actually scared myself

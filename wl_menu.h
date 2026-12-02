@@ -13,11 +13,11 @@
 
 #else
 
-#define BORDCOLOR	0x29
-#define BORD2COLOR	0x23
-#define DEACTIVE	0x2b
-#define BKGDCOLOR	0x2d
-#define STRIPE		0x2c
+#define BORDCOLOR	0x00
+#define BORD2COLOR	0x00
+#define DEACTIVE	0x2e
+#define BKGDCOLOR	0x00
+#define STRIPE		0x00
 
 #define MenuFadeOut()	VL_FadeOut(0,255,43,0,0,10)
 

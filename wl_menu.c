@@ -24,7 +24,7 @@ void CP_ReadThis(void);
 #endif
 #endif
 
-char far endStrings[9][80]=
+char far endStrings[12][80]=
 {
 #ifndef SPEAR
 	{"If you continue, the\nworld will fall to Hitler."},
@@ -35,7 +35,10 @@ char far endStrings[9][80]=
 	{"This is the OSA.\nIf you quit, you'll be executed."},
 	{"Press N now.\nPlease. Please."},
 	{"Am I in your way?\n>"},
-	{"DOS sucks... Come smoke e'nother\npack of Nazis, will ya?"}
+	{"DOS sucks... Come smoke e'nother\npack of Nazis, will ya?"},
+	{"Well, don't come cryin' to me\nif you wanna play more."},
+	{"You must be some sort of\ncrazy man to stop playing\nthis totally awesome game."},
+	{"I really think you mean\nto choose another episode."}
 #else
 	ENDSTR1,
 	ENDSTR2,
@@ -830,7 +833,7 @@ int CP_CheckQuick(unsigned scancode)
 				#ifdef SPANISH
 			if (Confirm(ENDGAMESTR))
 				#else
-			if (Confirm(endStrings[US_RndT()&0x7+(US_RndT()&1)]))
+			if (Confirm(endStrings[US_RndT() % 12])) // change carmack's masking formula to a modulo. it shouldn't take up too many cycles anyway...
 				#endif
 			#endif
 			{
@@ -2880,7 +2883,7 @@ void CP_Quit(void)
 	#ifdef SPANISH
 	if (Confirm(ENDGAMESTR))
 	#else
-	if (Confirm(endStrings[US_RndT()&0x7+(US_RndT()&1)]))
+	if (Confirm(endStrings[US_RndT() % 12])) // change carmack's masking formula to a modulo. it shouldn't take up too many cycles anyway...
 	#endif
 
 	#endif
@@ -2935,7 +2938,7 @@ void IntroScreen(void)
 	memory=(1023l+mminfo.nearheap+mminfo.farheap)/1024l;
 	for (i=0;i<10;i++)
 		if (memory>=main[i])
-			VWB_Bar(49,163-8*i,6,5,MAINCOLOR-i);
+			VWB_Bar(140+8*i,155,5,6,MAINCOLOR-i);
 
 
 	//
@@ -2946,7 +2949,7 @@ void IntroScreen(void)
 		emshere=4l*EMSPagesAvail;
 		for (i=0;i<10;i++)
 			if (emshere>=ems[i])
-				VWB_Bar(89,163-8*i,6,5,EMSCOLOR-i);
+				VWB_Bar(140+8*i,167,5,6,EMSCOLOR-i);
 	}
 
 	//
@@ -2957,26 +2960,26 @@ void IntroScreen(void)
 		xmshere=4l*XMSPagesAvail;
 		for (i=0;i<10;i++)
 			if (xmshere>=xms[i])
-				VWB_Bar(129,163-8*i,6,5,XMSCOLOR-i);
+				VWB_Bar(140+8*i,179,5,6,XMSCOLOR-i);
 	}
 
 	//
 	// FILL BOXES
 	//
 	if (MousePresent)
-		VWB_Bar(164,82,12,2,FILLCOLOR);
+		VWB_Bar(84,93,12,2,FILLCOLOR);
 
 	if (JoysPresent[0] || JoysPresent[1])
-		VWB_Bar(164,105,12,2,FILLCOLOR);
+		VWB_Bar(159,93,12,2,FILLCOLOR);
 
 	if (AdLibPresent && !SoundBlasterPresent)
-		VWB_Bar(164,128,12,2,FILLCOLOR);
+		VWB_Bar(64,107,12,2,FILLCOLOR);
 
 	if (SoundBlasterPresent)
-		VWB_Bar(164,151,12,2,FILLCOLOR);
+		VWB_Bar(139,107,12,2,FILLCOLOR);
 
 	if (SoundSourcePresent)
-		VWB_Bar(164,174,12,2,FILLCOLOR);
+		VWB_Bar(77,121,12,2,FILLCOLOR);
 }
 
 
@@ -3035,7 +3038,7 @@ void UnCacheLump(int lumpstart,int lumpend)
 void DrawWindow(int x,int y,int w,int h,int wcolor)
 {
 	VWB_Bar(x,y,w,h,wcolor);
-	DrawOutline(x,y,w,h,BORD2COLOR,DEACTIVE);
+	DrawOutline(x,y,w,h,BORD2COLOR,BORDCOLOR);
 }
 
 

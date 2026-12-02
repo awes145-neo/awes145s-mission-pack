@@ -497,7 +497,8 @@ void	DrawLevel (void)
 		LatchNumber (2,16,2,18);
 	else
 #endif
-	LatchNumber (2,16,2,gamestate.mapon+1);
+	LatchNumber (2,16,1,gamestate.episode+1);
+	LatchNumber (4,16,1,gamestate.mapon+1);
 }
 
 //===========================================================================

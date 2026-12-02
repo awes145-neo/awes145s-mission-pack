@@ -1231,7 +1231,7 @@ void A_DeathScream (objtype *ob)
 		SD_PlaySound(MEINGOTTSND);
 		break;
 	case fakeobj:
-		SD_PlaySound(HITLERHASND);
+		PlaySoundLocActor(HITLERHASND,ob);
 		break;
 	case mechahitlerobj:
 		SD_PlaySound(SCHEISTSND);
@@ -2220,6 +2220,7 @@ extern	statetype s_giftdie6;
 extern	statetype s_giftshoot1;
 extern	statetype s_giftshoot2;
 extern	statetype s_giftshoot3;
+extern  statetype s_giftshoot7;
 extern	statetype s_giftshoot4;
 extern	statetype s_giftshoot5;
 extern	statetype s_giftshoot6;
@@ -2243,19 +2244,20 @@ statetype s_giftchase3 	= {false,SPR_GIFT_W3,10,T_Gift,NULL,&s_giftchase3s};
 statetype s_giftchase3s	= {false,SPR_GIFT_W3,3,NULL,NULL,&s_giftchase4};
 statetype s_giftchase4 	= {false,SPR_GIFT_W4,8,T_Gift,NULL,&s_giftchase1};
 
-statetype s_giftdie1	= {false,SPR_GIFT_W1,1,NULL,A_DeathScream,&s_giftdie2};
+statetype s_giftdie1	= {false,SPR_GIFT_W1,1,NULL,NULL,&s_giftdie2};
 statetype s_giftdie2	= {false,SPR_GIFT_W1,10,NULL,NULL,&s_giftdie3};
 statetype s_giftdie3	= {false,SPR_GIFT_DIE1,10,NULL,NULL,&s_giftdie4};
 statetype s_giftdie4	= {false,SPR_GIFT_DIE2,10,NULL,NULL,&s_giftdie5};
 statetype s_giftdie5	= {false,SPR_GIFT_DIE3,10,NULL,NULL,&s_giftdie6};
 statetype s_giftdie6	= {false,SPR_GIFT_DEAD,20,NULL,NULL,&s_giftdie6};
 
-statetype s_giftshoot1 	= {false,SPR_GIFT_SHOOT1,20,NULL,T_GiftThrow,&s_giftshoot2};
-statetype s_giftshoot2 	= {false,SPR_GIFT_SHOOT2,20,NULL,T_GiftThrow,&s_giftshoot3};
-statetype s_giftshoot3 	= {false,SPR_GIFT_SHOOT1,20,NULL,T_GiftThrow,&s_giftshoot4};
-statetype s_giftshoot4 	= {false,SPR_GIFT_SHOOT2,10,NULL,T_Shoot,&s_giftshoot5};
-statetype s_giftshoot5 	= {false,SPR_GIFT_SHOOT1,10,NULL,T_Shoot,&s_giftshoot6};
-statetype s_giftshoot6 	= {false,SPR_GIFT_SHOOT2,10,NULL,T_Shoot,&s_giftchase1};
+statetype s_giftshoot1 	= {false,SPR_GIFT_SHOOT2,20,NULL,T_GiftThrow,&s_giftshoot2};
+statetype s_giftshoot2 	= {false,SPR_GIFT_SHOOT3,20,NULL,T_GiftThrow,&s_giftshoot3};
+statetype s_giftshoot3 	= {false,SPR_GIFT_SHOOT4,20,NULL,T_GiftThrow,&s_giftshoot4};
+statetype s_giftshoot7  = {false,SPR_GIFT_SHOOT1,30,NULL,NULL,&s_giftshoot4};
+statetype s_giftshoot4 	= {false,SPR_GIFT_SHOOT5,10,NULL,T_Shoot,&s_giftshoot5};
+statetype s_giftshoot5 	= {false,SPR_GIFT_SHOOT6,10,NULL,T_Shoot,&s_giftshoot6};
+statetype s_giftshoot6 	= {false,SPR_GIFT_SHOOT5,10,NULL,T_Shoot,&s_giftchase1};
 
 
 //
@@ -2948,7 +2950,7 @@ void SpawnFakeHitler (int tilex, int tiley)
 	new->obclass = fakeobj;
 	new->hitpoints = starthitpoints[gamestate.difficulty][en_fake];
 	new->dir = nodir;
-	new->flags |= FL_SHOOTABLE|FL_AMBUSH;
+	new->flags |= FL_SHOOTABLE;
 	if (!loadedgame)
 	  gamestate.killtotal++;
 }
@@ -3086,6 +3088,11 @@ void T_Fake (objtype *ob)
 	int	dx,dy,dist;
 	boolean	dodge;
 
+	dodge = false;
+	dx = abs(ob->tilex - player->tilex);
+	dy = abs(ob->tiley - player->tiley);
+	dist = dx>dy ? dx : dy;
+
 	if (CheckLine(ob))			// got a shot at player?
 	{
 		if ( US_RndT() < (tics<<1) )
@@ -3096,11 +3103,15 @@ void T_Fake (objtype *ob)
 			NewState (ob,&s_fakeshoot1);
 			return;
 		}
+		dodge = true;
 	}
 
 	if (ob->dir == nodir)
 	{
-		SelectDodgeDir (ob);
+		if (dodge)
+			SelectDodgeDir (ob);
+		else
+			SelectChaseDir (ob);
 		if (ob->dir == nodir)
 			return;							// object is blocked in
 	}
@@ -3109,6 +3120,17 @@ void T_Fake (objtype *ob)
 
 	while (move)
 	{
+		if (ob->distance < 0)
+		{
+		//
+		// waiting for a door to open
+		//
+			OpenDoor (-ob->distance-1);
+			if (doorobjlist[-ob->distance-1].action != dr_open)
+				return;
+			ob->distance = TILEGLOBAL;	// go ahead, the door is now opoen
+		}
+
 		if (move < ob->distance)
 		{
 			MoveObj (ob,move);
@@ -3127,7 +3149,12 @@ void T_Fake (objtype *ob)
 
 		move -= ob->distance;
 
-		SelectDodgeDir (ob);
+		if (dist < 4)
+			SelectRunDir (ob);
+		else if (dodge)
+			SelectDodgeDir (ob);
+		else
+			SelectChaseDir (ob);
 
 		if (ob->dir == nodir)
 			return;							// object is blocked in
