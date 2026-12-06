@@ -1498,6 +1498,27 @@ startplayloop:
 			}
 #endif
 
+#ifdef AMPDEMO
+			if (gamestate.episode == 3 && gamestate.mapon == 5)
+			{
+				died = true;
+
+				VW_FadeOut ();
+				ClearMemory ();
+
+				CheckHighScore (gamestate.score,gamestate.mapon+1);
+
+				#pragma warn -sus
+				#ifndef JAPAN
+				_fstrcpy(MainMenu[viewscores].string,STR_VS);
+				#endif
+				MainMenu[viewscores].routine = CP_ViewScores;
+				#pragma warn +sus
+
+				return;
+			}
+#endif
+
 #ifdef JAPDEMO
 			if (gamestate.mapon == 3)
 			{

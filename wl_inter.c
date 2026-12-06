@@ -906,6 +906,20 @@ if (!godflag)
 //
 // done
 //
+#ifdef AMPDEMO
+	if (gamestate.episode == 3 && gamestate.mapon == 5)
+	{
+		SD_PlaySound (NOWAYSND);
+
+		CA_CacheGrChunk (STARTFONT+1);
+		Message ("This concludes the preview\n" 
+				 "of awes145's Mission Pack!");
+		UNCACHEGRCHUNK (STARTFONT+1);
+
+		IN_ClearKeysDown();
+		IN_Ack();
+	}
+#endif
 #ifdef SPEARDEMO
 	if (gamestate.mapon == 1)
 	{

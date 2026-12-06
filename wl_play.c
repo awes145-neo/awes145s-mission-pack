@@ -141,7 +141,7 @@ int songs[]=
  //
  // Episode Three
  //
- NAZI_OMI_MUS,
+ NAZI_NOR_MUS,
  NAZI_RAP_MUS,
  GETCHA_MUS,
  VICMARCH_MUS,

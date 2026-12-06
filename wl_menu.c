@@ -215,6 +215,10 @@ far NewEmenu[]=
 	{3,"Scenario 3\n"
 		   "One Fewer Fuhrer",0},
 	{0,"",0},
+	#ifdef AMPDEMO
+	{3,"Scenario 4\n"
+		  "Some Dark Project",0}
+	#else
 	{3,"Scenario 4\n"
 		  "Some Dark Project",0},
 	{0,"",0},
@@ -223,6 +227,7 @@ far NewEmenu[]=
 	{0,"",0},
 	{3,"Scenario 6\n"
 		  "Death for Life",0}
+	#endif
 	#endif
 #endif
 },
@@ -287,7 +292,11 @@ int color_hlite[]={
    0x6b
    };
 
+#ifdef AMPDEMO
+int EpisodeSelect[4]={1};
+#else
 int EpisodeSelect[6]={1};
+#endif
 
 
 int SaveGamesAvail[10],StartGame,SoundStatus=1,pickquick;
@@ -1096,9 +1105,14 @@ void DrawNewEpisode(void)
 	SETFONTCOLOR(TEXTCOLOR,BKGDCOLOR);
 	DrawMenu(&NewEitems,&NewEmenu[0]);
 
+	#ifdef AMPDEMO
+	for (i=0;i<4;i++)
+		VWB_DrawPic(NE_X+32,NE_Y+i*26,C_EPISODE1PIC+i);
+	#else
 	for (i=0;i<6;i++)
 		VWB_DrawPic(NE_X+32,NE_Y+i*26,C_EPISODE1PIC+i);
-
+	#endif
+	
 	VW_UpdateScreen();
 	MenuFadeIn();
 	WaitKeyUp();
@@ -3959,13 +3973,19 @@ void CheckForEpisodes(void)
 		NewEmenu[2].active =
 		NewEmenu[4].active =
 		NewEmenu[6].active =
+		#ifndef AMPDEMO
 		NewEmenu[8].active =
 		NewEmenu[10].active =
+		#endif
 		EpisodeSelect[1] =
 		EpisodeSelect[2] =
+		#ifdef AMPDEMO
+		EpisodeSelect[3] = 1;
+		#else
 		EpisodeSelect[3] =
 		EpisodeSelect[4] =
 		EpisodeSelect[5] = 1;
+		#endif
 	}
 	else
 	if (!findfirst("*.AM3",&f,FA_ARCH))
